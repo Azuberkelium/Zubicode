@@ -1,0 +1,170 @@
+import { useState, useEffect } from 'react';
+
+// Main App component
+export default function App() {
+  // State for the user's input text
+  const [inputText, setInputText] = useState('');
+  // State for the translated output
+  const [outputText, setOutputText] = useState('');
+  // State to toggle the visibility of the info page
+  const [showInfo, setShowInfo] = useState(false);
+
+  // The Zubi language code map.
+  // This is the data that will be displayed on the info page.
+  const zubiCodeMap = {
+    '0': 'Happening',
+    '1': 'How',
+    '2': 'Zubi',
+    '3': 'Baby',
+    '4': 'Whatley',
+    '5': 'Are',
+    '6': 'You',
+    '7': 'Hello',
+    '8': 'What',
+    '9': 'Is',
+    '10': 'Goodbye',
+    '20': 'Daylist',
+    '25': 'Sorry',
+    '30': 'Maths',
+    '40': 'Stop',
+    '43': 'Wow',
+    '44': 'With',
+    '45': 'Counting',
+    '46': 'By',
+    '47': 'Playtime',
+    '48': 'Number',
+    '49': 'Bed',
+    '50': 'Go',
+    '51': 'Dont',
+    '59': 'Cuddles',
+    '71': 'Or',
+    '72': 'Yes',
+    '73': 'No',
+    '74': 'Why',
+    '75': 'Please',
+    '76': 'Calculator',
+    '77': 'Countdown',
+    '78': 'Count',
+    '79': 'Down',
+    '80': 'Up',
+    '81': 'Can',
+    '82': 'We',
+    '83': 'Do',
+    '84': 'That',
+    '85': 'It\'s',
+    '86': 'To',
+    '87': 'Some',
+    '88': 'Now',
+    '89': 'My',
+    '90': 'School',
+    '91': 'Not',
+    '92': 'Finished',
+    '93': 'Code',
+    '94': 'Talking',
+    '95': 'In',
+    '96': 'Circles',
+    '97': 'Know',
+    '98': 'Triangles',
+    '99': 'Timer',
+    '100': 'Love',
+    '189': 'Mummy',
+  };
+
+  // Function to handle the translation process
+  const handleTranslate = () => {
+    // Split the input text by spaces
+    const words = inputText.split(' ');
+    // Map over the words and translate any numbers found in the code map
+    const translatedWords = words.map(word => {
+      // Check if the word exists as a key in the code map
+      // Use toLowerCase() to handle case-insensitivity
+      const translatedWord = zubiCodeMap[word.toLowerCase()];
+      // If a translation is found, return the word; otherwise, return the original word
+      return translatedWord ? translatedWord : word;
+    });
+    // Join the translated words back into a single string and set the output state
+    setOutputText(translatedWords.join(' '));
+  };
+
+  // The main layout for the app, with responsive classes
+  return (
+    <div className="min-h-screen bg-gray-100 dark:bg-gray-900 flex items-center justify-center p-4 transition-colors duration-300">
+      <div className="w-full max-w-2xl bg-white dark:bg-gray-800 rounded-xl shadow-2xl p-6 sm:p-8 space-y-6 md:space-y-8 transition-all duration-300 transform scale-100 opacity-100">
+        <h1 className="text-3xl sm:text-4xl font-bold text-center text-indigo-700 dark:text-indigo-400">
+          Zubi Language Translator
+        </h1>
+
+        {/* Conditional rendering for the main translator UI or the info page */}
+        {!showInfo ? (
+          <>
+            {/* Main translator UI */}
+            <div className="space-y-4">
+              <textarea
+                className="w-full h-32 md:h-40 p-4 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-800 dark:text-gray-100 bg-gray-50 dark:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-colors duration-200 resize-none"
+                placeholder="Enter numbers and words to translate..."
+                value={inputText}
+                onChange={(e) => setInputText(e.target.value)}
+              />
+              <button
+                className="w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-lg shadow-md transition-all duration-300 transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+                onClick={handleTranslate}
+              >
+                Translate
+              </button>
+            </div>
+
+            {/* Display the translated output */}
+            <div className="p-4 sm:p-6 bg-gray-100 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg min-h-[6rem] transition-colors duration-200">
+              <p className="text-gray-700 dark:text-gray-200 break-words">
+                {outputText}
+              </p>
+            </div>
+          </>
+        ) : (
+          /* Info page with the Zubi code list */
+          <div className="space-y-6">
+            <h2 className="text-2xl font-semibold text-center text-gray-800 dark:text-gray-100">
+              Zubi Codes
+            </h2>
+            <div className="overflow-x-auto rounded-lg shadow-md">
+              <table className="min-w-full divide-y divide-gray-200 dark:divide-gray-600">
+                <thead className="bg-gray-200 dark:bg-gray-600">
+                  <tr>
+                    <th className="px-4 py-2 sm:px-6 sm:py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-200 uppercase tracking-wider">
+                      Code
+                    </th>
+                    <th className="px-4 py-2 sm:px-6 sm:py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-200 uppercase tracking-wider">
+                      Word
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="bg-white dark:bg-gray-800 divide-y divide-gray-200 dark:divide-gray-700">
+                  {Object.entries(zubiCodeMap).map(([code, word]) => (
+                    <tr key={code}>
+                      <td className="px-4 py-2 sm:px-6 sm:py-4 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-gray-100">
+                        {code}
+                      </td>
+                      <td className="px-4 py-2 sm:px-6 sm:py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">
+                        {word}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        )}
+
+        {/* Button to toggle between the translator and info page */}
+        <div className="flex justify-center">
+          <button
+            className="w-full sm:w-auto py-2 px-6 bg-gray-200 hover:bg-gray-300 dark:bg-gray-700 dark:hover:bg-gray-600 text-gray-800 dark:text-gray-200 font-semibold rounded-lg shadow transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-gray-400"
+            onClick={() => setShowInfo(!showInfo)}
+          >
+            {showInfo ? 'Go Back' : 'Info'}
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
